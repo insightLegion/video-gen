@@ -3,6 +3,7 @@
 .parts-*/
 .outside-*
 __pycache__/
+node_modules/
 *.part
 *.mp4
 films/*/site/

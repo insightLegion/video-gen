@@ -112,6 +112,28 @@ The first run fetches the browser, the voice and the speech recogniser (about 3 
 
 **With an NVIDIA card,** the script draws the pictures, the 3D scenes and the video file on the card. The [guide](docs/guide.md#use-an-nvidia-card) shows what an RTX 3060 with 12 GB can do. We had no such card, so this part is tested only as far as a computer without a card permits.
 
+## A film that is cut to your song
+
+The second skill in this repository, [`song-film`](skills/song-film/SKILL.md), is for the films that a brief cannot describe. You give a song. Claude draws each scene in code, and the script keeps all of it on the beat: cuts, words, voices and effects.
+
+<a href="https://youtu.be/Reb--sxGWyQ"><img width="50%" src="docs/images/films/dost.webp" alt="Moments from the release film of Dost: a bird, a bill in Hindi, a mail in Marathi, a scam call"></a><br>
+<b>Release film to a pop song</b> · 2:20<br><sub>For <a href="https://github.com/SayanNnd/Dost">Dost</a>, a voice assistant that speaks 11 languages. This skill is the method and the tools of that film. The bird and the pictures belong to Dost.</sub>
+
+| | `launch-film` | `song-film` |
+|---|---|---|
+| You give | a web address or a brief | a song and an idea |
+| Claude writes | only the words | the words and the drawing code |
+| Tokens | few | many |
+| Good for | most films | a loud promo, a joke, your own mascot, many languages |
+
+```sh
+ln -s "$PWD/video-gen/skills/song-film" ~/.claude/skills/song-film
+```
+
+It needs Node 22, `uv` and `ffmpeg`. Then ask Claude Code:
+
+> Make a 30 second promo for my app, cut to song.m4a
+
 ## How it works
 
 ```mermaid
@@ -179,11 +201,12 @@ The craft comes from people who published their work. The most important ones:
 
 ```
 skills/launch-film/   the skill: SKILL.md, the scripts, the engine
+skills/song-film/     the skill for films that are cut to a song
 films/                the briefs of the films on this page
 docs/                 guide, all scenes, references
 ```
 
-Run the checks after a change in the engine: `skills/launch-film/launch.py test`.
+Run the checks after a change in the engine: `skills/launch-film/launch.py test`, or `skills/song-film/film.mjs test`.
 
 ## Licence
 

@@ -1,0 +1,10 @@
+{
+  "name": "song-film",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "opentype.js": "2.0.2"
+  }
+}
